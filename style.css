@@ -214,4 +214,11 @@ body:not(.stack) .dc{--pw:316px}body:not(.stack) .cnav{top:calc(100% + 34px)}
 body:not(.stack) .lp{--cw:296px;--ox:236px;width:560px}body:not(.stack) .lp .tx p{font-size:16px;margin-bottom:20px}
 body:not(.stack) .caro{left:24px}body:not(.stack) .swap{left:34px}body:not(.stack) .lp{--ox:226px}
 .yts .row small{right:40px;top:0;font-size:14px;line-height:52px;color:#606060;white-space:nowrap}.yts .row .chv{right:22px;top:20px;width:8px;height:12px;color:#0F0F0F}.yts .pls .pl svg{position:static}
-body:not(.stack) .lang.solo{position:relative;left:34px}.stack .lang.solo figure{--pw:min(66vw,264px)}.view:is(.on,.arm) .lang.solo figure{animation:solo .8s var(--ease) .15s backwards}@keyframes solo{from{opacity:0;transform:translateY(22px) scale(.97)}}
+/* language: the TV in the living room, the phone in front of it */
+.living{position:relative;width:836px;height:590px;left:38px}.living figure{--pw:272px;position:absolute;right:0;top:0;width:var(--pw);transform:rotate(4deg);z-index:2}
+.tv{--b:13px;position:absolute;left:40px;top:84px;width:694px}.scrn{position:relative;aspect-ratio:16/9;border:var(--b) solid rgba(222,226,234,.72);border-radius:30px;overflow:hidden;background:#14171c;background-clip:padding-box;box-shadow:0 0 0 1px rgba(20,30,50,.06),inset 0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.04),0 26px 64px rgba(30,40,60,.13)}
+.scrn img{display:block;width:100%;height:100%;object-fit:cover}
+.view:is(.on,.arm) .tv{animation:tvIn .9s var(--ease) .1s backwards}.view:is(.on,.arm) .living figure{animation:phIn .95s var(--ease) .28s backwards}
+@keyframes tvIn{from{opacity:0;transform:translateY(14px) scale(.975)}}@keyframes phIn{from{opacity:0;transform:translate(-46px,34px) rotate(0)}}
+.stack .living{width:100%;height:auto;left:0}.stack .tv{--b:8px;position:relative;left:0;top:0;width:100%}.stack .scrn{border-radius:18px}
+.stack .living figure{--pw:min(52vw,226px);position:relative;margin:28px auto 0;right:auto;transform:rotate(3deg)}
