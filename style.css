@@ -130,7 +130,7 @@ body:not(.stack) .tri.open{--w:276px}.stack .tri.open{--w:min(33vw,236px)}.stack
 body:not(.stack) .main{grid-template:auto 1fr/360px minmax(0,1fr);align-items:start}
 body:not(.stack) .main .copy{padding-top:118px;gap:0}body:not(.stack) .main .foot{grid-area:2/1;margin-top:34px;gap:8px;grid-template-columns:minmax(0,1fr);min-height:0}
 body:not(.stack) .main .spot{grid-area:1/2/3/3;align-self:center}
-.main .who{margin-bottom:24px}.main .who .logos{margin-bottom:14px}.main .st{margin-bottom:14px}.stack .main .copy{gap:0}
+.main .who{margin-bottom:24px}.main .who .logos{margin-bottom:0}.main .st{margin-bottom:14px}.stack .main .copy{gap:0}
 .logos{display:flex;align-items:center;gap:10px;height:26px}.logos img{height:24px;width:auto}.logos img[src*=youtube]{height:20px}
 /* link previews: plain text on the page, cards grow out of the link. Resting styles are the finished state. */
 .lp{--cw:296px;--ox:280px;position:relative;width:580px;margin:0 auto}
