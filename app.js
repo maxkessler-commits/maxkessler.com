@@ -59,7 +59,7 @@ function fit(){
   stack=innerWidth<=1000;B.classList.toggle('stack',stack);stop();
   if(stack){zf=0;B.classList.remove('zoomed','dragging');stage.style.transform=''}
   else{scrollTo(0,0);k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${k})`;step=Math.max(900,innerHeight/k)+60;hold(true);layout();hold(false)}
-  if(demo)demo.size();if(lang)lang.size();mark();anchor();
+  if(demo)demo.size();if(lang)lang.size();document.querySelectorAll('.safe .yts,.ai3 .yts').forEach(x=>x.style.transform=`scale(${x.parentNode.clientWidth/412})`);mark();anchor();
 }
 // the preview card hangs from wherever the link lands in the paragraph
 function anchor(){const lp=$('.lp'),l=$('.lnk');if(!lp)return;const s=(k,v)=>lp.style.setProperty(k,v+'px');s('--ty',l.offsetTop+l.offsetHeight+10);s('--lx',l.offsetLeft+l.offsetWidth*.5);s('--ly',l.offsetTop+l.offsetHeight*.45)}
