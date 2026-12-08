@@ -312,3 +312,6 @@ body:not(.stack) .firstg figcaption{font-size:15.5px;line-height:22px;margin-top
 body:not(.stack) .cv{width:720px}body:not(.stack) .cv li{font-size:17px;grid-template-columns:24px 172px minmax(0,1fr) auto}body:not(.stack) .cv time,body:not(.stack) .cv p{font-size:15.5px}
 .top{font-size:14px}.nb{white-space:nowrap}
 .stack .main .copy>p{font-size:17px}.stack .foot .lk b{font-size:15px}.stack .foot .lk small{font-size:14px}.stack .firstg{gap:30px 8px}.stack .firstg figcaption{font-size:14px;line-height:20px}.stack .cv li{font-size:16px}.stack .ai3 .an{font-size:13px}
+/* opening line that leads into the story */
+.cue{left:50%;bottom:48px;width:auto;height:auto;padding:10px 16px;margin:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:18px;line-height:1.4;color:var(--body);white-space:nowrap;animation:none;transition:color .25s}.cue:hover{color:var(--ink)}.cue i{font-style:normal;font-size:17px;line-height:1;color:var(--ink);animation:bob 2.2s ease-in-out infinite}
+.stack .cue{display:flex;bottom:28px;font-size:17px}
