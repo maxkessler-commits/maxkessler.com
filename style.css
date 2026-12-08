@@ -222,3 +222,4 @@ body:not(.stack) .caro{left:24px}body:not(.stack) .swap{left:34px}body:not(.stac
 @keyframes tvIn{from{opacity:0;transform:translateY(14px) scale(.975)}}@keyframes phIn{from{opacity:0;transform:translate(-46px,34px) rotate(0)}}
 .stack .living{width:100%;height:auto;left:0}.stack .tv{--b:8px;position:relative;left:0;top:0;width:100%}.stack .scrn{border-radius:18px}
 .stack .living figure{--pw:min(52vw,226px);position:relative;margin:28px auto 0;right:auto;transform:rotate(3deg)}
+.hi .hey{max-width:none}.hey span{display:block;margin-top:16px;font-size:.76em;font-weight:400;line-height:1.25;letter-spacing:-.022em;text-wrap:balance}.stack .hey span{margin-top:12px}
