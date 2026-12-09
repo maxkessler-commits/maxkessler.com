@@ -363,3 +363,5 @@ body:not(.zoomed) .view.on .cv>p+p{animation-delay:.72s}
 .top .mail:hover{background:rgba(33,32,28,.06)}
 /* the active slide's years fade out after a moment, and come back when the slide changes */
 .rail-rest .rail [aria-current] time{opacity:0;transform:none;transition:opacity .8s ease;transition-delay:0s}
+/* hold the slides until the fonts are in, so the first slide never swaps fonts or flashes before it cascades */
+html:not(.go) .track,html:not(.go) .cue{visibility:hidden}

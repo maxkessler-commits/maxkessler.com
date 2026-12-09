@@ -243,7 +243,7 @@ const vis=new IntersectionObserver(es=>{es.forEach(e=>e.target._in=e.isIntersect
 document.addEventListener('visibilitychange',media);
 addEventListener('resize',fit);
 const s0=at(location.hash);if(s0>0)cur=s0;
-fit();requestAnimationFrame(()=>requestAnimationFrame(()=>{ready=true;mark();if(stack&&s0>0)views[s0].scrollIntoView()}));
+fit();{let go=false;const start=()=>{if(go)return;go=true;fit();requestAnimationFrame(()=>requestAnimationFrame(()=>{ready=true;mark();if(stack&&s0>0)views[s0].scrollIntoView();requestAnimationFrame(()=>document.documentElement.classList.add('go'))}))};(document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(start)}
 }
 
 /* ---- name: past the first slide, "Max Kessler" folds into an M< monogram ---- */
