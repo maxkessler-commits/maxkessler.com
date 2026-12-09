@@ -315,3 +315,26 @@ body:not(.stack) .cv{width:720px}body:not(.stack) .cv li{font-size:17px;grid-tem
 /* opening line that leads into the story */
 .cue{left:50%;bottom:48px;width:auto;height:auto;padding:10px 16px;margin:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:18px;line-height:1.4;color:var(--body);white-space:nowrap;animation:none;transition:color .25s}.cue:hover{color:var(--ink)}.cue i{font-style:normal;font-size:17px;line-height:1;color:var(--ink);animation:bob 2.2s ease-in-out infinite}
 .stack .cue{display:flex;bottom:28px;font-size:17px}
+
+/* ---- cascade: when a slide arrives, its parts settle in one after another ---- */
+@keyframes cIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes cSoft{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:none}}
+@keyframes cSpot{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes cCue{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translateX(-50%)}}
+body:not(.zoomed) .view.on .copy>.who{animation:cIn .7s var(--ease) .26s backwards}
+body:not(.zoomed) .view.on .copy>.st{animation:cIn .75s var(--ease) .34s backwards}
+body:not(.zoomed) .view.on .st .dim{animation:cSoft .8s var(--ease) .5s backwards}
+body:not(.zoomed) .view.on .copy>p{animation:cIn .75s var(--ease) .46s backwards}
+body:not(.zoomed) .view.on .spot{animation:cSpot .9s var(--ease) .4s backwards}
+body:not(.zoomed) .view.on .foot li{animation:cIn .6s var(--ease) .64s backwards}
+body:not(.zoomed) .view.on .foot li+li{animation-delay:.72s}
+body:not(.zoomed) .view.on .hi>.big{animation:cIn .85s var(--ease) .28s backwards}
+body:not(.zoomed) .view.on .hi>.big .dim{animation:cIn .85s var(--ease) .46s backwards}
+body:not(.zoomed) .view.on .hi>.lead{animation:cIn .75s var(--ease) .5s backwards}
+body:not(.zoomed) .view.on .hi>.acts{animation:cIn .7s var(--ease) .62s backwards}
+body:not(.zoomed) .view.on .cue{animation:cCue .7s var(--ease) .9s backwards}
+body:not(.zoomed) .view.on .cvh{animation:cIn .7s var(--ease) .28s backwards}
+body:not(.zoomed) .view.on .cv li{animation:cIn .6s var(--ease) calc(.36s + var(--i,0)*.06s) backwards}
+body:not(.zoomed) .view.on .cv>p{animation:cIn .6s var(--ease) .66s backwards}
+body:not(.zoomed) .view.on .cv>p+p{animation-delay:.72s}
+.cv li:nth-child(2){--i:1}.cv li:nth-child(3){--i:2}.cv li:nth-child(4){--i:3}.cv li:nth-child(5){--i:4}
