@@ -43,7 +43,7 @@ function media(){vids.forEach(v=>{(stack?v._in:views[cur].contains(v))&&!calm.ma
 function mark(){
   views.forEach((v,i)=>{v.classList.toggle('on',stack?!!v._seen:i===cur&&ready);v.classList.toggle('arm',stack&&!v._seen)});
   dots.forEach((d,i)=>i===cur?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));
-  B.classList.toggle('is-amb',ready&&views[cur].classList.contains('has-amb'));reach();media();
+  B.classList.toggle('is-amb',ready&&views[cur].classList.contains('has-amb'));if(!stack)B.classList.toggle('mono',ready&&cur>0);reach();media();
 }
 function go(i,push=true){
   i=clamp(i,0,N-1);
@@ -245,3 +245,20 @@ addEventListener('resize',fit);
 const s0=at(location.hash);if(s0>0)cur=s0;
 fit();requestAnimationFrame(()=>requestAnimationFrame(()=>{ready=true;mark();if(stack&&s0>0)views[s0].scrollIntoView()}));
 }
+
+/* ---- name: past the first slide, "Max Kessler" folds into an M< monogram ---- */
+(function(){
+  const nm=document.querySelector('.top .mkn');if(!nm)return;
+  const size=()=>nm.querySelectorAll('.f').forEach(f=>{f.style.maxWidth='none';f.style.setProperty('--w',f.scrollWidth+'px');f.style.maxWidth=''});
+  size();if(document.fonts)document.fonts.ready.then(size);
+  const onScroll=()=>{if(document.body.classList.contains('stack'))document.body.classList.toggle('mono',scrollY>innerHeight*.5)};
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{size();onScroll()});onScroll();
+  requestAnimationFrame(()=>nm.classList.add('ease'));
+})();
+
+/* ---- rail: let the years rest after a couple of seconds on a slide ---- */
+(function(){
+  const rail=document.querySelector('.rail');if(!rail)return;let t=0;
+  const wake=()=>{document.body.classList.remove('rail-rest');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('rail-rest'),2200)};
+  new MutationObserver(wake).observe(rail,{subtree:true,attributes:true,attributeFilter:['aria-current']});wake();
+})();

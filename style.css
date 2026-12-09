@@ -338,3 +338,28 @@ body:not(.zoomed) .view.on .cv li{animation:cIn .6s var(--ease) calc(.36s + var(
 body:not(.zoomed) .view.on .cv>p{animation:cIn .6s var(--ease) .66s backwards}
 body:not(.zoomed) .view.on .cv>p+p{animation-delay:.72s}
 .cv li:nth-child(2){--i:1}.cv li:nth-child(3){--i:2}.cv li:nth-child(4){--i:3}.cv li:nth-child(5){--i:4}
+
+/* ---- name to monogram: move up, fade "ax", "essler" and the K's stem, then close M and the K's arms together ---- */
+.top .mkn{display:inline-flex;align-items:baseline;white-space:nowrap;line-height:1.4}
+.mkn .f{display:inline-block;overflow:hidden;max-width:var(--w,6em)}
+.mkn .mkk{position:relative;display:inline-block}
+.mkn .ks{display:inline-block;clip-path:inset(-30% calc(100% - .17em) -30% -30%)}
+.mkn .kd{position:absolute;left:0;top:0;clip-path:inset(-30% -30% -30% .17em)}
+/* back to the full name: open the gap, bring the letters back, then settle down */
+.mkn.ease{transition:transform .5s var(--ease) .55s}
+.mkn.ease .mkk{transition:transform .5s var(--ease) 0s}
+.mkn.ease .f{transition:max-width .55s var(--ease) .1s,opacity .4s ease .3s}
+.mkn.ease .ks{transition:opacity .4s ease .3s}
+/* to the monogram: rise, fade, then close */
+.mono .mkn{transform:translateY(-6px);transition-delay:0s}
+.mono .mkn .f{max-width:0;opacity:0;transition-delay:.3s,.15s}
+.mono .mkn .ks{opacity:0;transition-delay:.15s}
+.mono .mkn .mkk{transform:translateX(-.25em);transition-delay:.45s}
+.stack .mono .mkn,.stack.mono .mkn{transform:none}
+@media(prefers-reduced-motion:reduce){.mkn,.mkn *{transition:none!important}}
+
+/* contact as a small mail icon */
+.top .mail{display:grid;place-items:center;width:32px;height:32px;margin:-7px -7px 0 0;padding:0;border-radius:50%;color:var(--ink);transition:background .2s,color .2s}
+.top .mail:hover{background:rgba(33,32,28,.06)}
+/* the active slide's years fade out after a moment, and come back when the slide changes */
+.rail-rest .rail [aria-current] time{opacity:0;transform:none;transition:opacity .8s ease;transition-delay:0s}
