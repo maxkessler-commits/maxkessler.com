@@ -426,3 +426,12 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,49px)}
 .mono .mkn:hover .ks,.mono .mkn:focus-visible .ks{opacity:1;transition-delay:.1s}
 .mono .mkn:hover .mkk,.mono .mkn:hover .mkk~.f,.mono .mkn:focus-visible .mkk,.mono .mkn:focus-visible .mkk~.f{transform:none;transition-delay:0s}
 }
+
+/* how-to-move hint, beside the grid button */
+.kh{position:fixed;z-index:6;right:68px;bottom:18px;height:40px;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim);pointer-events:none;transition:opacity .6s ease;animation:khIn .8s ease 1.4s backwards}
+@keyframes khIn{from{opacity:0}}
+.kh kbd{font:inherit;font-size:11px;min-width:20px;height:20px;padding:0 4px;display:grid;place-items:center;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:rgba(255,255,255,.6);color:var(--body)}
+.kh span{margin-left:5px}
+.zoomed .kh,.kh.gone{opacity:0}
+.stack .kh{display:none}
+html:not(.go) .kh{visibility:hidden}

@@ -220,14 +220,19 @@ addEventListener('keydown',e=>{
   if(c&&c.step(d)){e.preventDefault();return}
   if(d){e.preventDefault();z?browse(d):go(cur+d)}
 });
-let last=0,idle=0;
+let last=0,idle=0,wa=0,wl=false,wm=0,wq=-1e9,wt=0;
 addEventListener('wheel',e=>{
   if(stack)return;e.preventDefault();
   const px=e.deltaY*(e.deltaMode===1?16:1);
   if(e.ctrlKey){stop();setZoom(zf+clamp(px,-25,25)*.008);clearTimeout(idle);idle=setTimeout(settle,140);last=Date.now();return}
   if(zf>.05){if(anim)return;panY-=px/k;layout();last=Date.now();return}
   if(zf>0||anim)return;
-  const t=Date.now();if(Math.abs(px)<18||t-last<(Math.abs(px)<30?1000:750))return;last=t;go(cur+Math.sign(px));
+  // one swipe = one slide: add up small trackpad deltas (either direction), then hold until the swipe's glide dies out or a new swipe starts
+  // times come from the event itself, so a busy moment during a slide change can't split one swipe in two
+  const dx=e.deltaX*(e.deltaMode===1?16:1),d=Math.abs(dx)>Math.abs(px)?dx:px,m=Math.abs(d),t=e.timeStamp;
+  if(t-wq>200&&!(wl&&t-wt<600&&m<=wm*1.6)){wl=false;wa=0}wq=t;
+  if(wl){if(t-wt>450&&m>14&&m>wm*1.6){wl=false;wa=0}else{wm=m;return}}
+  wm=m;wa+=d;if(Math.abs(wa)>=30){wl=true;wt=t;last=Date.now();wa=0;go(cur+Math.sign(d))}
 },{passive:false});
 let ty=null,y0=0;
 addEventListener('touchstart',e=>{moved=false;ty=e.touches.length===1&&!e.target.closest('.zslider')?e.touches[0].clientY:null;y0=ty},{passive:true});
@@ -286,3 +291,8 @@ fit();{let go=false;const start=()=>{if(go)return;go=true;fit();requestAnimation
   document.querySelectorAll('.view img').forEach(i=>{if(!i.complete)i.addEventListener('load',later,{once:true})});
   later();
 })();
+
+// how-to-move hint: goes away once they've pressed a key or moved two slides
+{const kh=document.querySelector('.kh');if(kh){let n=0;const bye=()=>kh.classList.add('gone');
+addEventListener('keydown',e=>{if(/^(Arrow|Page)|^ $/.test(e.key))bye()});
+let p=-1;const at=()=>[...document.querySelectorAll('.rail a')].findIndex(a=>a.hasAttribute('aria-current'));new MutationObserver(()=>{const i=at();if(i<0||i===p)return;if(p>=0&&++n>=2)bye();p=i}).observe(document.querySelector('.rail'),{subtree:true,attributes:true,attributeFilter:['aria-current']})}}
