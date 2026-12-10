@@ -411,3 +411,6 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,49px)}
 .mono .mkn .f{max-width:none;opacity:0;transition-delay:.15s,.3s}
 .mono .mkn .mkk,.mono .mkn .mkk~.f{transform:translateX(calc(-1*var(--sh,0px) - .25em))}
 .mono .mkn .mkk{transition-delay:.3s}
+
+/* no vertical move: the name stays on its line and only folds */
+.mono .mkn,.mono .top .mail{transform:none}
