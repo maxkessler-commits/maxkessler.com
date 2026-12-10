@@ -414,3 +414,8 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,49px)}
 
 /* no vertical move: the name stays on its line and only folds */
 .mono .mkn,.mono .top .mail{transform:none}
+
+/* the fold waits for the slide to land (app.js), so it starts right away once it's triggered */
+.mono .mkn .f{transition-delay:0s,.12s}
+.mono .mkn .ks{transition-delay:0s}
+.mono .mkn .mkk{transition-delay:.12s}

@@ -43,7 +43,7 @@ function media(){vids.forEach(v=>{(stack?v._in:views[cur].contains(v))&&!calm.ma
 function mark(){
   views.forEach((v,i)=>{v.classList.toggle('on',stack?!!v._seen:i===cur&&ready);v.classList.toggle('arm',stack&&!v._seen)});
   dots.forEach((d,i)=>i===cur?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));
-  B.classList.toggle('is-amb',ready&&views[cur].classList.contains('has-amb'));if(!stack)B.classList.toggle('mono',ready&&cur>0);reach();media();
+  B.classList.toggle('is-amb',ready&&views[cur].classList.contains('has-amb'));if(!stack){clearTimeout(window.__mT);if(ready&&cur>0){if(!B.classList.contains('mono'))window.__mT=setTimeout(()=>B.classList.add('mono'),820)}else B.classList.remove('mono')}reach();media();
 }
 function go(i,push=true){
   i=clamp(i,0,N-1);
