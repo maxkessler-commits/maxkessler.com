@@ -390,3 +390,7 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,49px)}
 /* header: name and mail icon share one centre line */
 .top{align-items:center}
 .top .mail{margin:-7px -7px -7px 0}
+/* the mail icon rises with the name, so they stay on one line */
+.top .mail{transition:background .2s,color .2s,transform .5s var(--ease) .55s}
+.mono .top .mail{transform:translateY(-6px);transition-delay:0s,0s,0s}
+.stack.mono .top .mail{transform:none}
