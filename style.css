@@ -351,7 +351,7 @@ body:not(.zoomed) .view.on .cv>p+p{animation-delay:.72s}
 .mkn.ease .f{transition:max-width .55s var(--ease) .1s,opacity .4s ease .3s}
 .mkn.ease .ks{transition:opacity .4s ease .3s}
 /* to the monogram: rise, fade, then close */
-.mono .mkn{transform:translateY(-6px);transition-delay:0s}
+.mono .mkn{transform:translateY(-6px);transition-duration:.75s;transition-delay:.3s}
 .mono .mkn .f{max-width:0;opacity:0;transition-delay:.3s,.15s}
 .mono .mkn .ks{opacity:0;transition-delay:.15s}
 .mono .mkn .mkk{transform:translateX(-.25em);transition-delay:.45s}
@@ -392,7 +392,7 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,49px)}
 .top .mail{margin:-7px -7px -7px 0}
 /* the mail icon rises with the name, so they stay on one line */
 .top .mail{transition:background .2s,color .2s,transform .5s var(--ease) .55s}
-.mono .top .mail{transform:translateY(-6px);transition-delay:0s,0s,0s}
+.mono .top .mail{transform:translateY(-6px);transition-duration:.2s,.2s,.75s;transition-delay:0s,0s,.3s}
 .stack.mono .top .mail{transform:none}
 /* phones: the phone overlaps the TV, as on desktop */
 .stack .living figure{margin:-30% auto 0 3%;z-index:2}
