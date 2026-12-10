@@ -249,10 +249,10 @@ fit();{let go=false;const start=()=>{if(go)return;go=true;fit();requestAnimation
 /* ---- name: past the first slide, "Max Kessler" folds into an M< monogram ---- */
 (function(){
   const nm=document.querySelector('.top .mkn');if(!nm)return;
-  const size=()=>nm.querySelectorAll('.f').forEach(f=>{f.style.maxWidth='none';f.style.setProperty('--w',f.scrollWidth+'px');f.style.maxWidth=''});
+  const size=()=>nm.querySelectorAll('.f').forEach(f=>{const r=document.createRange();r.selectNodeContents(f);const w=r.getBoundingClientRect().width;if(w)f.style.setProperty('--w',Math.ceil(w*10)/10+'px')});
   size();if(document.fonts)document.fonts.ready.then(size);
   const onScroll=()=>{if(document.body.classList.contains('stack'))document.body.classList.toggle('mono',scrollY>innerHeight*.5)};
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{size();onScroll()});onScroll();
+  let lw=innerWidth;addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;size()}onScroll()});onScroll();
   requestAnimationFrame(()=>nm.classList.add('ease'));
 })();
 
@@ -281,7 +281,7 @@ fit();{let go=false;const start=()=>{if(go)return;go=true;fit();requestAnimation
     });
   };
   const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fitScreens)};
-  addEventListener('resize',later);addEventListener('orientationchange',later);addEventListener('load',later);
+  let fw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==fw){fw=innerWidth;later()}});addEventListener('orientationchange',later);addEventListener('load',later);
   if(document.fonts)document.fonts.ready.then(later);
   document.querySelectorAll('.view img').forEach(i=>{if(!i.complete)i.addEventListener('load',later,{once:true})});
   later();
