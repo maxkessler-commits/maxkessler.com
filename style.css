@@ -394,3 +394,9 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,49px)}
 .top .mail{transition:background .2s,color .2s,transform .5s var(--ease) .55s}
 .mono .top .mail{transform:translateY(-6px);transition-delay:0s,0s,0s}
 .stack.mono .top .mail{transform:none}
+/* phones: the phone overlaps the TV, as on desktop */
+.stack .living figure{margin:-30% auto 0 3%;z-index:2}
+.stack .living .tv{width:90%;margin-left:auto}
+/* the last slide fills the whole visible screen, even with the browser bar hidden, so the one before never peeks in */
+.stack .view:last-child{min-height:calc(100lvh - var(--hh,49px))}
+@supports not (height:100lvh){.stack .view:last-child{min-height:calc(100vh - var(--hh,49px))}}
