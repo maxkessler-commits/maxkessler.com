@@ -400,3 +400,6 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,49px)}
 /* the last slide fills the whole visible screen, even with the browser bar hidden, so the one before never peeks in */
 .stack .view:last-child{min-height:calc(100lvh - var(--hh,49px))}
 @supports not (height:100lvh){.stack .view:last-child{min-height:calc(100vh - var(--hh,49px))}}
+
+/* keep the name and mail icon on their own layers so the text never snaps when the fold starts or ends */
+.top .mkn,.mkn .mkk,.mkn .f,.mkn .ks,.mkn .kd,.top .mail{will-change:transform,opacity;backface-visibility:hidden}
