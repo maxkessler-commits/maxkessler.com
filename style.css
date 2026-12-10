@@ -403,3 +403,11 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,49px)}
 
 /* keep the name and mail icon on their own layers so the text never snaps when the fold starts or ends */
 .top .mkn,.mkn .mkk,.mkn .f,.mkn .ks,.mkn .kd,.top .mail{will-change:transform,opacity;backface-visibility:hidden}
+
+/* the fold runs on slides and fades only, so a busy page can't make it stutter or jump at the end */
+.mkn .f{max-width:none}
+.mkn.ease .f{transition:opacity .4s ease .3s,transform .55s var(--ease) 0s}
+.mkn.ease .mkk{transition:transform .55s var(--ease) 0s}
+.mono .mkn .f{max-width:none;opacity:0;transition-delay:.15s,.3s}
+.mono .mkn .mkk,.mono .mkn .mkk~.f{transform:translateX(calc(-1*var(--sh,0px) - .25em))}
+.mono .mkn .mkk{transition-delay:.3s}
