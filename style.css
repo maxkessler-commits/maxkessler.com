@@ -365,3 +365,28 @@ body:not(.zoomed) .view.on .cv>p+p{animation-delay:.72s}
 .rail-rest .rail [aria-current] time{opacity:0;transform:none;transition:opacity .8s ease;transition-delay:0s}
 /* hold the slides until the fonts are in, so the first slide never swaps fonts or flashes before it cascades */
 html:not(.go) .track,html:not(.go) .cue{visibility:hidden}
+
+/* ---- phones and tablets: one slide per screen, snapping as you swipe ---- */
+html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,49px)}
+.stack .view{scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100svh - var(--hh,49px));padding-top:24px;padding-bottom:22px;justify-content:center;scroll-margin-top:0}
+.stack .has-amb{min-height:calc(100svh - var(--hh,49px))}
+.stack .main{flex:0 0 auto;gap:22px}
+.stack .spot{transform-origin:50% 0}
+.stack .cnav{margin-top:22px}
+.svh-probe{position:fixed;top:0;left:-9px;width:1px;height:100svh;visibility:hidden;pointer-events:none}
+
+/* phones: tighter copy and link rows so text and visuals share one screen */
+@media(max-width:620px){
+.stack .main .who{margin-bottom:14px}.stack .who .logos{margin-bottom:8px}
+.stack .st{font-size:23px}
+.stack .main .copy>p{font-size:15px;line-height:1.55;margin-top:10px}
+.stack .foot .lk{min-height:0;padding:8px 12px 8px 8px;gap:10px;border-radius:12px}
+.stack .foot .lk i{width:28px;height:28px;border-radius:8px}
+.stack .foot .lk .mark img{width:17px;max-height:17px}
+.stack .foot .lk b{font-size:13px}
+.stack .foot .lk small{font-size:12px;line-height:1.4}
+.stack .foot:not(.exp){gap:8px}
+}
+/* header: name and mail icon share one centre line */
+.top{align-items:center}
+.top .mail{margin:-7px -7px -7px 0}
