@@ -2,7 +2,7 @@
 // Questions go to a Google Apps Script web app, which asks Claude and logs the
 // question anonymously to a sheet. Paste the web app URL (ends in /exec) below.
 (() => {
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzGAB-9ZXU-DjnUvDFZc7jVryrKn-Mu2AM2ejog5uKj83vMI5bqtnJAq6TWl_Q6_BTi/exec';
   const EMAIL = 'maxhkessler@gmail.com';
   const SUGGESTIONS = [
     'What does Max do at YouTube?',
